@@ -1,0 +1,29 @@
+{
+  "name": "findle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One search box for files scattered across Google Drive and Gmail.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "jose": "^6.2.4",
+    "next": "^15.5.22",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "comment_overrides": "Next.js still ships older postcss/sharp internally. These pins pull in the patched releases without changing anything about how the app works.",
+  "overrides": {
+    "postcss": "^8.5.23",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.7.0"
+  }
+}
