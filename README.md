@@ -56,6 +56,20 @@ server. Signing out deletes the cookie, which genuinely destroys them.
 You can revoke Findle's access at any time at
 [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
+## Installing it on a phone or tablet
+
+Findle is a PWA, so it goes on a home screen with its own icon and no address
+bar — no app store involved. On iPhone/iPad: Safari → **Share** → **Add to Home
+Screen**. On Android and desktop Chrome it offers to install itself.
+
+Step-by-step instructions, including the iOS quirk where you have to sign in
+again inside the installed app, are in [DEPLOY.md](./DEPLOY.md#part-45--put-it-on-your-home-screen-2-minutes).
+
+The relevant pieces are `app/manifest.ts` (name, colours, icons),
+`public/sw.js` (offline support), and `components/InstallPrompt.tsx` (the
+install banner). Icons are generated from a single vector definition by
+`node scripts/generate-icons.mjs` — only needed if you change the logo.
+
 ## The files
 
 | Path | What it does |
@@ -68,6 +82,10 @@ You can revoke Findle's access at any time at
 | `lib/oauth.ts` | Google OAuth constants and the permissions requested |
 | `app/api/auth/*` | Sign in, finish signing in, sign out |
 | `app/globals.css` | All styling. No framework, just CSS. |
+| `app/manifest.ts` | Makes it installable on a home screen |
+| `components/InstallPrompt.tsx` | The "Add to Home Screen" banner |
+| `components/ServiceWorker.tsx` | Registers `public/sw.js` |
+| `public/sw.js` | Offline fallback. Deliberately caches no HTML. |
 
 Built with Next.js 15 and React 19. The only non-framework dependency is `jose`,
 for cookie encryption. Everything is on a stable release — nothing in beta — so

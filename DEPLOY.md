@@ -230,6 +230,51 @@ in immediately. Up to 100 people.
 
 ---
 
+## Part 4.5 — Put it on your home screen (2 minutes)
+
+Findle is a **PWA**, so it installs onto a phone or tablet like a normal app:
+its own icon, no address bar, its own window in the app switcher. Nothing to
+submit to an app store, and no extra cost.
+
+This only works on your real `https://` address, not on a computer at
+`localhost`.
+
+### iPhone and iPad
+
+1. Open your Findle address **in Safari**. (Chrome on iOS can do this too, but
+   Safari is the reliable one.)
+2. Tap the **Share** button — the square with an arrow coming out of it. It's at
+   the bottom on an iPhone, top-right on an iPad.
+3. Scroll down the list and tap **Add to Home Screen**.
+4. Tap **Add**.
+
+> **You'll have to sign in again inside the app.** Apple gives an installed web
+> app its own separate storage from Safari, so your Safari sign-in doesn't carry
+> over. It's a one-time thing, and it's Apple's behaviour, not a bug in Findle.
+
+### Android
+
+Findle will offer to install itself — a small **Install** banner appears at the
+bottom of the screen. Tap it.
+
+If you dismissed it, use the browser menu (**⋮**) → **Install app** or **Add to
+Home screen**.
+
+### Desktop (Chrome or Edge)
+
+Click the small install icon at the right-hand end of the address bar, or the
+**⋮** menu → **Cast, save and share** → **Install page as app**.
+
+### If it doesn't offer to install
+
+- The address must start with `https://`. Vercel does this automatically.
+- On Android, fully close and reopen the browser tab — Chrome checks the app's
+  credentials on load.
+- If you already installed it, the option disappears. That's the intended
+  behaviour.
+
+---
+
 ## Part 5 — The 100-user limit, and what comes after
 
 Two things to know now that it's live.

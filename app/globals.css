@@ -53,6 +53,18 @@ body {
   /* Respects the iPhone notch and home indicator. */
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* Stops the whole app bouncing when a list is scrolled to its end, which is
+     the main thing that makes an installed web app feel like a web page. */
+  overscroll-behavior-y: none;
+}
+
+/* Long-pressing shouldn't offer to "copy link" on our own buttons and cards. */
+.chip,
+.hit,
+.signin,
+.install {
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -434,4 +446,108 @@ a {
   text-align: center;
   font-size: 13px;
   color: var(--text-muted);
+}
+
+/* -------------------------------------------------------- install banner -- */
+
+.install {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  /* Sits above the iPhone home indicator rather than under it. */
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: rise 0.28s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install {
+    animation: none;
+  }
+  .spinner {
+    animation-duration: 2s;
+  }
+}
+
+.install-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.install-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.install-text b {
+  display: block;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.install-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.install-go {
+  flex-shrink: 0;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.install-close {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.install-close:hover {
+  background: var(--bg-soft);
+}
+
+/* Keep the banner from covering the last result. */
+.shell {
+  padding-bottom: 130px;
 }
