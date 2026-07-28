@@ -75,6 +75,28 @@ This is the tedious part. It's forms, not code. Go slowly.
 Google renamed these screens recently, so you may see either the old or new
 labels. I've given both.
 
+> ### Jump straight to any screen
+>
+> The menus move around and are hard to find, especially on a small screen.
+> These links go directly to each step. Sign in first, and check that the
+> project dropdown at the top says **Findle**.
+>
+> | Step | Direct link |
+> | --- | --- |
+> | Consent screen (2.3) | <https://console.cloud.google.com/auth/overview> |
+> | Permissions (2.4) | <https://console.cloud.google.com/auth/scopes> |
+> | Test users (2.5) | <https://console.cloud.google.com/auth/audience> |
+> | Client ID (2.6) | <https://console.cloud.google.com/auth/clients> |
+>
+> **On an iPad?** The Cloud Console is a desktop tool and hides its buttons on
+> tablets. Tap **aA** in Safari's address bar → **Request Desktop Website**.
+> A laptop or Chromebook is much easier for Part 2 if you have one — this is the
+> only part that needs it.
+>
+> **Using a work or school Google account?** Many organisations block creating
+> API projects, which shows up as a greyed-out button or "access denied". Check
+> the account in the top-right corner and switch to a personal `@gmail.com` one.
+
 ### 2.1 Create a project
 
 1. Go to [console.cloud.google.com](https://console.cloud.google.com).
@@ -135,9 +157,15 @@ and enter your own Gmail address. **Save and continue.**
 ### 2.6 Create the credentials
 
 Go to **APIs & Services → Credentials** (newer console: **Google Auth Platform
-→ Clients**).
+→ Clients**, or straight to
+<https://console.cloud.google.com/auth/clients>).
 
-1. Click **Create credentials → OAuth client ID**.
+> **"You must configure your consent screen first"?** That's the usual reason
+> this step won't open. Steps 2.3 to 2.5 have to be finished and saved before
+> Google will issue a Client ID. Go back and complete them, then return here.
+
+1. Click **Create client** (older console: **Create credentials → OAuth client
+   ID**).
 2. **Application type:** Web application.
 3. **Name:** `Findle Web`.
 4. Under **Authorised redirect URIs**, click **Add URI** and paste your Vercel
@@ -158,8 +186,11 @@ Go to **APIs & Services → Credentials** (newer console: **Google Auth Platform
 
 5. Click **Create**.
 6. A box appears with **Client ID** and **Client secret**. **Leave this box
-   open** — you need both values in the next step. (Lost it? You can always
-   reopen the client from the Credentials list.)
+   open** — you need both values in the next step.
+
+   **Closed it by accident?** Nothing is lost. Go back to the Clients list and
+   click your client's name; both values are shown on that page, and you can
+   generate a fresh secret there if you need one.
 
 ---
 
@@ -319,6 +350,8 @@ because of how the app was built, not because of anything you'd have to claim.
 
 | What you see | What it means |
 | --- | --- |
+| `{"error":"GOOGLE_CLIENT_ID is not set"}` | Part 3 isn't done. Add the three environment variables in Vercel, **then redeploy**. |
+| Can't create the Client ID at all | The consent screen (2.3–2.5) isn't finished, or you're on a work/school account. See the box at the top of Part 2. |
 | `Error 400: redirect_uri_mismatch` | The URI in step 2.6 doesn't exactly match your site's address. Check `https://`, spelling, and no trailing slash. |
 | `Error 403: access_denied` | Your email isn't in **Test users** (step 2.5). Add it. |
 | "That account isn't on the invite list" | Findle's own `ALLOWED_EMAILS` setting is blocking you. Remove that variable, or add the address to it. |
